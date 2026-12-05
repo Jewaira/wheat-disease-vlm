@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.env
+full_dataset/
+mini_dataset/
+*.zip
+*.safetensors
+checkpoint-*/
+app/static/*.png
+app/static/*.jpg
