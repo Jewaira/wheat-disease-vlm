@@ -50,7 +50,7 @@ From the final run's logs ([`results/trainer_state.json`](results/trainer_state.
 | | |
 |---|---|
 | Hardware and time | single NVIDIA Blackwell GPU, 13.5 hours |
-| Schedule | 5 epochs, 250 optimizer steps, batch size 24, cosine LR with peak 1e-4 |
+| Schedule | 5 epochs, 250 optimizer steps (per-device batch 24, about 190 images per step), cosine LR with peak 1e-4 |
 | Training loss | 2.26 at the first log, under 0.01 by the end of epoch 1, 0.003 at the end |
 
 ![Training loss](results/training_loss.png)
