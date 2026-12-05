@@ -69,7 +69,19 @@ From the final run's logs ([`results/trainer_state.json`](results/trainer_state.
 
 The answer parser is unit-tested in CI ([`evaluation/test_eval_core.py`](evaluation/test_eval_core.py)) and maps all 1,051 ground-truth labels correctly.
 
-> **Results:** the evaluation is being run, and measured numbers will be added here. No accuracy figure is reported until it has been measured.
+### Accuracy
+
+Measured on the 1,051 held-out validation images (164 to 31 per class). The fine-tuned model and the zero-shot base model are scored on the same images.
+
+| Metric | Fine-tuned (LoRA) | Zero-shot base |
+|---|---|---|
+| Accuracy, all 9 classes | *being measured* | *being measured* |
+| Macro F1 | *being measured* | *being measured* |
+| Single-disease accuracy | *being measured* | *being measured* |
+| Co-infection exact match | *being measured* | *being measured* |
+| Healthy vs diseased | *being measured* | *being measured* |
+
+These numbers will be filled in from the `RESULTS.md` file that the evaluation notebook writes. No accuracy is claimed until it has been measured. Per-class precision, recall and F1 and the 9×9 confusion matrix will also go in `results/`.
 
 ## Run the API
 
