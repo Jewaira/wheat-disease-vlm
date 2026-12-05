@@ -71,7 +71,7 @@ The answer parser is unit-tested in CI ([`evaluation/test_eval_core.py`](evaluat
 
 ### Accuracy
 
-Measured on the 1,051 held-out validation images (164 to 31 per class). The fine-tuned model and the zero-shot base model are scored on the same images.
+Measured on the 1,051 held-out validation images (164 to 31 per class). The zero-shot base model (the same model with the adapter turned off) is scored on a 180-image subset, 20 per class.
 
 | Metric | Fine-tuned (LoRA) | Zero-shot base |
 |---|---|---|
