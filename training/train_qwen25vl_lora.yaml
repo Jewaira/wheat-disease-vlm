@@ -1,0 +1,46 @@
+# LLaMA-Factory LoRA SFT config for the reported run (results/trainer_state.json).
+# Values marked 'T4' are the Colab T4 settings in training/Qwen25VL_FullTrain.ipynb.
+### model
+model_name_or_path: Qwen/Qwen2.5-VL-3B-Instruct
+trust_remote_code: true
+
+### method
+stage: sft
+do_train: true
+finetuning_type: lora
+lora_target: all
+lora_rank: 32
+lora_alpha: 64
+lora_dropout: 0.05
+
+### quantization
+quantization_bit: 4
+quantization_method: bitsandbytes
+
+### dataset
+dataset: wheat_train
+dataset_dir: /content/LLaMA-Factory/data
+template: qwen2_vl
+image_max_pixels: 262144
+cutoff_len: 2048
+
+### training
+output_dir: /content/wheat_lora
+logging_dir: /content/wheat_logs
+num_train_epochs: 5
+per_device_train_batch_size: 24      # T4: 2
+gradient_accumulation_steps: 8       # 50 optimizer steps/epoch in the logs
+learning_rate: 1.0e-4                # T4: 2.0e-4
+lr_scheduler_type: cosine
+warmup_ratio: 0.05
+bf16: false
+fp16: true
+ddp_find_unused_parameters: false
+save_strategy: epoch
+save_total_limit: 2
+logging_steps: 5                     # T4: 50
+flash_attn: disabled
+
+### val
+val_size: 0.0
+per_device_eval_batch_size: 1
